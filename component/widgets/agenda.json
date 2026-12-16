@@ -1,0 +1,8 @@
+{
+  "title":"Next seven dates · UTC","size":"medium","refresh":600,"target":"calendar",
+  "dataSources":[{"id":"week","operation":"agenda","input":{}}],
+  "layout":[
+    {"type":"list","source":"week","fields":["date","title"]}
+  ],
+  "emptyState":"No upcoming events"
+}

@@ -2,4 +2,4 @@
 
 ## 1.0.0
 
-- Add the Edit prose Skill and a synthetic preservation example.
+- Add a local calendar with drag-to-reschedule, revision checks, agenda calculations and an upcoming events widget.

@@ -1,12 +1,9 @@
 {
-  "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
-  "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
-  "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
-  ]
+  "schemaVersion":1, "id":"calendar", "name":"Calendar", "version":"1.0.0", "minAidesVersion":"0.5.0",
+  "description":"An all-day calendar with drag-to-reschedule and a seven-day agenda.",
+  "license":"MIT", "icon":"calendar",
+  "connectors":[{"id":"calendar","name":"Calendar","entry":"connector/calendar.json"}],
+  "views":[{"id":"calendar","name":"Calendar","entry":"views/calendar.json","requires":["connector:calendar"]}],
+  "widgets":[{"id":"agenda","name":"Upcoming events","entry":"widgets/agenda.json","requires":["connector:calendar"]}],
+  "skills":[{"id":"agenda","name":"Summarize agenda","entry":"skills/agenda/SKILL.md","requires":["connector:calendar"]}]
 }

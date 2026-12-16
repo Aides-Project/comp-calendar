@@ -1,0 +1,29 @@
+{
+  "title":"Calendar",
+  "state":{"id":"","date":"","title":""},
+  "dataSources":[{"id":"rows","operation":"list","input":{"limit":500,"sort":"date"}}],
+  "actions":[
+    {"id":"add","name":"Create event","operation":"commit","input":{"revision":"$data.rows.revision","records":[
+      {"id":"$state.id","date":"$state.date","title":"$state.title"}
+    ]}},
+    {"id":"move","name":"Move event","operation":"commit","input":{"revision":"$data.rows.revision","records":[
+      {"id":"$row.id","date":"$row.date","title":"$row.title","version":"$row.version"}
+    ]}},
+    {"id":"agenda","name":"Show agenda","operation":"agenda","input":{"from":"$state.date"}}
+  ],
+  "layout":[
+    {"type":"calendar","source":"rows","action":"move","accessibility":"Drag a title to another date to request a move."},
+    {"type":"form","title":"All-day event","children":[
+      {"type":"input","id":"date","title":"Date (YYYY-MM-DD)"},
+      {"type":"input","id":"title","title":"Title"},
+      {"type":"input","id":"id","title":"Unique event ID"},
+      {"type":"row","children":[
+        {"type":"button","title":"Create event","action":"add"},
+        {"type":"button","title":"Seven days from this date","action":"agenda"}
+      ]}
+    ]},
+    {"type":"table","title":"First 500 events by date","source":"rows","fields":["date","title","id"]}
+  ],
+  "emptyState":"Add your first all-day event below.",
+  "errorState":"Reload the calendar to see the latest dates."
+}
