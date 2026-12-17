@@ -1,5 +1,5 @@
 {
-  "schemaVersion":1, "id":"calendar", "name":"Calendar", "version":"1.0.0", "minAidesVersion":"0.5.0",
+  "schemaVersion":1, "id":"calendar", "name":"Calendar", "version":"1.1.0", "minAidesVersion":"0.6.0",
   "description":"An all-day calendar with drag-to-reschedule and a seven-day agenda.",
   "license":"MIT", "icon":"calendar",
   "connectors":[{"id":"calendar","name":"Calendar","entry":"connector/calendar.json"}],

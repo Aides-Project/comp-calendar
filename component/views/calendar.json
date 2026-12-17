@@ -1,29 +1,41 @@
 {
   "title":"Calendar",
-  "state":{"id":"","date":"","title":""},
   "dataSources":[{"id":"rows","operation":"list","input":{"limit":500,"sort":"date"}}],
   "actions":[
-    {"id":"add","name":"Create event","operation":"commit","input":{"revision":"$data.rows.revision","records":[
-      {"id":"$state.id","date":"$state.date","title":"$state.title"}
-    ]}},
-    {"id":"move","name":"Move event","operation":"commit","input":{"revision":"$data.rows.revision","records":[
-      {"id":"$row.id","date":"$row.date","title":"$row.title","version":"$row.version"}
-    ]}},
-    {"id":"agenda","name":"Show agenda","operation":"agenda","input":{"from":"$state.date"}}
+    {
+      "id":"add",
+      "name":"Create event",
+      "operation":"commit",
+      "input":{"revision":"$data.rows.revision","records":[{"id":"$row.id","date":"$row.date","title":"$row.title"}]}
+    },
+    {
+      "id":"move",
+      "name":"Move event",
+      "operation":"commit",
+      "input":{
+        "revision":"$data.rows.revision",
+        "records":[{"id":"$row.id","date":"$row.date","title":"$row.title","version":"$row.version"}]
+      }
+    }
   ],
   "layout":[
-    {"type":"calendar","source":"rows","action":"move","accessibility":"Drag a title to another date to request a move."},
-    {"type":"form","title":"All-day event","children":[
-      {"type":"input","id":"date","title":"Date (YYYY-MM-DD)"},
-      {"type":"input","id":"title","title":"Title"},
-      {"type":"input","id":"id","title":"Unique event ID"},
-      {"type":"row","children":[
-        {"type":"button","title":"Create event","action":"add"},
-        {"type":"button","title":"Seven days from this date","action":"agenda"}
-      ]}
-    ]},
-    {"type":"table","title":"First 500 events by date","source":"rows","fields":["date","title","id"]}
+    {
+      "type":"calendar",
+      "source":"rows",
+      "action":"move",
+      "accessibility":"Select a day to add an event. Drag an event or choose it to change its date.",
+      "createAction":"add"
+    }
   ],
-  "emptyState":"Add your first all-day event below.",
-  "errorState":"Reload the calendar to see the latest dates."
+  "emptyState":"Choose a day to create an event.",
+  "errorState":"Reload the calendar to see the latest dates.",
+  "presentationVersion":2,
+  "translations":{
+    "Calendar":"日历",
+    "Choose a day to create an event.":"选择日期来新建日程。",
+    "Reload the calendar to see the latest dates.":"重新加载日历以查看最新日期。",
+    "Select a day to add an event. Drag an event or choose it to change its date.":"选择日期来新建日程。拖动或选择已有日程来改期。",
+    "Move event":"更改日期",
+    "Create event":"创建日程"
+  }
 }

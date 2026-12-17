@@ -50,3 +50,11 @@ test('Drags carry both observed versions and may only be requested by the view',
   assert.deepEqual(save.availability,['view'])
   assert.ok(connector.operations.filter(op=>op.availability.includes('automation')).every(op=>op.effects.join()==='read'))
 })
+
+test('Event creation uses the host draft, including its stable identity',()=>{
+  const control=page.layout.find(item=>item.type==='calendar')
+  const add=page.actions.find(item=>item.id===control.createAction)
+  assert.deepEqual(add.input.records,[{id:'$row.id',date:'$row.date',title:'$row.title'}])
+  assert.equal(add.input.revision,'$data.rows.revision')
+  assert.equal(page.state?.id,undefined)
+})
