@@ -1,18 +1,35 @@
 {
-  "title":"Next seven dates · UTC",
-  "size":"medium",
-  "refresh":600,
-  "target":"calendar",
-  "dataSources":[{"id":"week","operation":"agenda","input":{}}],
-  "layout":[
+  "title": "@l10n:agenda.title",
+  "size": "medium",
+  "refresh": 600,
+  "target": "calendar",
+  "dataSources": [
     {
-      "type":"list",
-      "source":"week",
-      "fields":["title","date"],
-      "columns":{"date":{"label":"Date","format":"date"},"title":{"label":"Title","format":"text"}}
+      "id": "week",
+      "operation": "agenda",
+      "input": {}
     }
   ],
-  "emptyState":"No upcoming events",
-  "presentationVersion":2,
-  "translations":{"Next seven dates · UTC":"未来七天 · UTC","No upcoming events":"近期没有日程","Date":"日期","Title":"日程"}
+  "layout": [
+    {
+      "type": "list",
+      "source": "week",
+      "fields": [
+        "title",
+        "date"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:agenda.date",
+          "format": "date"
+        },
+        "title": {
+          "label": "@l10n:agenda.eventTitle",
+          "format": "text"
+        }
+      }
+    }
+  ],
+  "emptyState": "@l10n:agenda.empty",
+  "presentationVersion": 3
 }

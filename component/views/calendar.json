@@ -1,41 +1,58 @@
 {
-  "title":"Calendar",
-  "dataSources":[{"id":"rows","operation":"list","input":{"limit":500,"sort":"date"}}],
-  "actions":[
+  "title": "@l10n:calendar.title",
+  "dataSources": [
     {
-      "id":"add",
-      "name":"Create event",
-      "operation":"commit",
-      "input":{"revision":"$data.rows.revision","records":[{"id":"$row.id","date":"$row.date","title":"$row.title"}]}
-    },
-    {
-      "id":"move",
-      "name":"Move event",
-      "operation":"commit",
-      "input":{
-        "revision":"$data.rows.revision",
-        "records":[{"id":"$row.id","date":"$row.date","title":"$row.title","version":"$row.version"}]
+      "id": "rows",
+      "operation": "list",
+      "input": {
+        "limit": 500,
+        "sort": "date"
       }
     }
   ],
-  "layout":[
+  "actions": [
     {
-      "type":"calendar",
-      "source":"rows",
-      "action":"move",
-      "accessibility":"Select a day to add an event. Drag an event or choose it to change its date.",
-      "createAction":"add"
+      "id": "add",
+      "name": "@l10n:calendar.create",
+      "operation": "commit",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "date": "$row.date",
+            "title": "$row.title"
+          }
+        ]
+      }
+    },
+    {
+      "id": "move",
+      "name": "@l10n:calendar.move",
+      "operation": "commit",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "date": "$row.date",
+            "title": "$row.title",
+            "version": "$row.version"
+          }
+        ]
+      }
     }
   ],
-  "emptyState":"Choose a day to create an event.",
-  "errorState":"Reload the calendar to see the latest dates.",
-  "presentationVersion":2,
-  "translations":{
-    "Calendar":"日历",
-    "Choose a day to create an event.":"选择日期来新建日程。",
-    "Reload the calendar to see the latest dates.":"重新加载日历以查看最新日期。",
-    "Select a day to add an event. Drag an event or choose it to change its date.":"选择日期来新建日程。拖动或选择已有日程来改期。",
-    "Move event":"更改日期",
-    "Create event":"创建日程"
-  }
+  "layout": [
+    {
+      "type": "calendar",
+      "source": "rows",
+      "action": "move",
+      "accessibility": "@l10n:calendar.accessibility",
+      "createAction": "add"
+    }
+  ],
+  "emptyState": "@l10n:calendar.empty",
+  "errorState": "@l10n:calendar.error",
+  "presentationVersion": 3
 }
