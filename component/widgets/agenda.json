@@ -16,7 +16,9 @@
       "source": "week",
       "fields": [
         "title",
-        "date"
+        "date",
+        "time",
+        "timeZone"
       ],
       "columns": {
         "date": {
@@ -26,10 +28,18 @@
         "title": {
           "label": "@l10n:agenda.eventTitle",
           "format": "text"
+        },
+        "time": {
+          "label": "@l10n:calendar.time",
+          "format": "text"
+        },
+        "timeZone": {
+          "label": "@l10n:calendar.timeZone",
+          "format": "text"
         }
       }
     }
   ],
   "emptyState": "@l10n:agenda.empty",
-  "presentationVersion": 3
+  "presentationVersion": 4
 }

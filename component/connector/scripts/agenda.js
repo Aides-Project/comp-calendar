@@ -1,22 +1,22 @@
-// Calendar dates are stored as YYYY-MM-DD strings without a time of day.
-function main(input, sdk) {
-  const from = input.from || new Date().toISOString().slice(0,10)
-  const through = new Date(Date.parse(from) + 6*86400000).toISOString().slice(0,10)
-  if (through < from) throw new Error('Unsupported date range')
-  const items = []
-  let offset = 0, revision
-  for (;;) {
-    const page = sdk.storage.query('list',{sort:'date',limit:500,offset})
-    if (revision!==undefined && page.revision!==revision) throw new Error('Calendar changed')
-    revision = page.revision
-    let finished = false
-    for (const row of page.items) {
-      if (row.date>through) { finished = true; break }
-      if (row.date>=from) items.push({date:row.date,title:row.title})
-    }
-    offset += page.items.length
-    if (finished || offset>=page.total) break
-    if (!page.items.length || offset>=4000) throw new Error('Agenda read limit reached')
-  }
-  return {from,through,count:items.length,items,revision}
+// Use UTC only as an arithmetic grid for date-only strings. Never read the machine clock.
+function shiftDay(day, delta) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isSafeInteger(delta)) throw new Error('Invalid calendar date')
+  const date = new Date(day + 'T00:00:00Z')
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10) !== day) throw new Error('Invalid calendar date')
+  date.setUTCDate(date.getUTCDate() + delta)
+  const result = date.toISOString()
+  if (!/^\d{4}-/.test(result) || result.startsWith('0000')) throw new Error('Unsupported date range')
+  return result.slice(0,10)
+}
+// End of SDK date helper
+function main(input,sdk) {
+  const from = input.from || sdk.context.today
+  const through = shiftDay(from,6)
+  const page = sdk.storage.query('list',{
+    where:[{field:'date',op:'gte',value:from},{field:'date',op:'lte',value:through}],
+    sort:'date',fields:['date','time','timeZone','title'],limit:500
+  })
+  const items = page.items.map(({date,time,timeZone,title})=>({date,time,timeZone,title}))
+  return {from,through,timeZone:sdk.context.timeZone,count:page.total,items,
+    partial:page.partial || page.total > items.length,revision:page.revision}
 }

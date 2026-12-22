@@ -21,7 +21,9 @@
           {
             "id": "$row.id",
             "date": "$row.date",
-            "title": "$row.title"
+            "title": "$row.title",
+            "time": "",
+            "timeZone": ""
           }
         ]
       }
@@ -37,7 +39,44 @@
             "id": "$row.id",
             "date": "$row.date",
             "title": "$row.title",
-            "version": "$row.version"
+            "version": "$row.version",
+            "time": "$row.time",
+            "timeZone": "$row.timeZone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new",
+      "name": "@l10n:calendar.save",
+      "operation": "commit",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "title": "$state.newTitle",
+            "date": "$state.newDate",
+            "time": "$state.newTime",
+            "timeZone": "$state.newTimezone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit",
+      "name": "@l10n:calendar.save",
+      "operation": "commit",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "title": "$state.editTitle",
+            "date": "$state.editDate",
+            "time": "$state.editTime",
+            "timeZone": "$state.editTimezone"
           }
         ]
       }
@@ -45,14 +84,122 @@
   ],
   "layout": [
     {
+      "type": "sheet",
+      "title": "@l10n:calendar.new",
+      "children": [
+        {
+          "type": "input",
+          "id": "newTitle",
+          "title": "@l10n:calendar.event",
+          "required": true
+        },
+        {
+          "type": "date",
+          "id": "newDate",
+          "title": "@l10n:calendar.date",
+          "required": true
+        },
+        {
+          "type": "time",
+          "id": "newTime",
+          "title": "@l10n:calendar.time",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "newTimezone",
+          "title": "@l10n:calendar.timeZone",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "new",
+          "title": "@l10n:calendar.save"
+        }
+      ]
+    },
+    {
       "type": "calendar",
       "source": "rows",
       "action": "move",
       "accessibility": "@l10n:calendar.accessibility",
       "createAction": "add"
+    },
+    {
+      "type": "table",
+      "title": "@l10n:calendar.events",
+      "source": "rows",
+      "fields": [
+        "title",
+        "date",
+        "time",
+        "timeZone"
+      ],
+      "reference": [
+        "title",
+        "date",
+        "time",
+        "timeZone"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:calendar.event",
+          "format": "text"
+        },
+        "date": {
+          "label": "@l10n:calendar.date",
+          "format": "date"
+        },
+        "time": {
+          "label": "@l10n:calendar.time",
+          "format": "text"
+        },
+        "timeZone": {
+          "label": "@l10n:calendar.timeZone",
+          "format": "text"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "editTitle",
+          "title": "@l10n:calendar.event",
+          "required": true,
+          "initialField": "title"
+        },
+        {
+          "type": "date",
+          "id": "editDate",
+          "title": "@l10n:calendar.date",
+          "required": true,
+          "initialField": "date"
+        },
+        {
+          "type": "time",
+          "id": "editTime",
+          "title": "@l10n:calendar.time",
+          "required": true,
+          "initialField": "time"
+        },
+        {
+          "type": "input",
+          "id": "editTimezone",
+          "title": "@l10n:calendar.timeZone",
+          "required": true,
+          "initialField": "timeZone"
+        },
+        {
+          "type": "button",
+          "action": "edit",
+          "title": "@l10n:calendar.save"
+        }
+      ]
     }
   ],
   "emptyState": "@l10n:calendar.empty",
   "errorState": "@l10n:calendar.error",
-  "presentationVersion": 3
+  "presentationVersion": 4,
+  "state": {
+    "newTimezone": "UTC"
+  }
 }

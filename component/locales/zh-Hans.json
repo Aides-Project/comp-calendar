@@ -1,6 +1,6 @@
 {
   "component.name": "日历",
-  "component.description": "全天日历，支持拖动调整日期和查看七天日程。",
+  "component.description": "支持全天及定时日程、当地日期、时区与七天日程。",
   "connector.calendar.name": "日历",
   "skill.agenda.name": "汇总日程",
   "view.calendar.name": "日历",
@@ -11,7 +11,7 @@
   "calendar.empty": "选择日期来新建日程。",
   "calendar.error": "重新加载日历以查看最新日期。",
   "widget.agenda.name": "近期日程",
-  "agenda.title": "未来七天 · UTC",
+  "agenda.title": "未来七天",
   "agenda.date": "日期",
   "agenda.eventTitle": "日程",
   "agenda.empty": "近期没有日程",
@@ -28,5 +28,12 @@
   "ui.event_title": "日程标题",
   "ui.all_day_date": "全天日期",
   "ui.cancel": "取消",
-  "ui.create_event": "创建日程"
+  "ui.create_event": "创建日程",
+  "calendar.time": "时间",
+  "calendar.date": "日期",
+  "calendar.timeZone": "时区（IANA）",
+  "calendar.new": "定时会议",
+  "calendar.event": "日程标题",
+  "calendar.save": "保存时间",
+  "calendar.events": "日程 · 按日期前 500 项"
 }

@@ -1,6 +1,6 @@
 {
   "component.name": "Calendar",
-  "component.description": "An all-day calendar with drag-to-reschedule and a seven-day agenda.",
+  "component.description": "All-day and timed events with local dates, time zones and seven-day agendas.",
   "connector.calendar.name": "Calendar",
   "skill.agenda.name": "Summarize agenda",
   "view.calendar.name": "Calendar",
@@ -11,7 +11,7 @@
   "calendar.empty": "Choose a day to create an event.",
   "calendar.error": "Reload the calendar to see the latest dates.",
   "widget.agenda.name": "Upcoming events",
-  "agenda.title": "Next seven dates · UTC",
+  "agenda.title": "Next seven dates",
   "agenda.date": "Date",
   "agenda.eventTitle": "Title",
   "agenda.empty": "No upcoming events",
@@ -28,5 +28,12 @@
   "ui.event_title": "Event title",
   "ui.all_day_date": "All-day date",
   "ui.cancel": "Cancel",
-  "ui.create_event": "Create event"
+  "ui.create_event": "Create event",
+  "calendar.time": "Time",
+  "calendar.date": "Date",
+  "calendar.timeZone": "Time zone (IANA)",
+  "calendar.new": "Timed meeting",
+  "calendar.event": "Event title",
+  "calendar.save": "Save time",
+  "calendar.events": "Events · first 500 by date"
 }

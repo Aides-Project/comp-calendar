@@ -1,43 +1,335 @@
 {
-  "datasets":[{
-    "id":"calendar","name":"Calendar","version":1,
-    "collections":[{
-      "id":"events","unique":["id"],
-      "schema":{
-        "type":"object","additionalProperties":false,"required":["id","date","title"],
-        "properties":{
-          "id":{"type":"string","minLength":1,"maxLength":80},
-          "date":{"type":"string","format":"date"},
-          "title":{"type":"string","minLength":1,"maxLength":160}
+  "datasets": [
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "version": 2,
+      "collections": [
+        {
+          "id": "events",
+          "unique": [
+            "id"
+          ],
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "date",
+              "title",
+              "time",
+              "timeZone"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "time": {
+                "type": "string",
+                "maxLength": 5,
+                "default": ""
+              },
+              "timeZone": {
+                "type": "string",
+                "maxLength": 80,
+                "default": ""
+              }
+            }
+          }
         }
-      }
-    }]
-  }],
-  "operations":[
-    {
-      "id":"list","name":"Read calendar",
-      "input":{"type":"object","properties":{"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":500},"filter":{"type":"object"},"sort":{"type":"string"}}},
-      "output":{"type":"object"},"effects":["read"],"availability":["agent","view","script","automation"],
-      "execution":{"adapter":"storage","action":"list","collection":"events"}
-    },
-    {
-      "id":"commit","name":"Save event",
-      "input":{"type":"object","required":["records","revision"],"properties":{"records":{"type":"array","items":{"type":"object"},"maxItems":1},"revision":{"type":"integer","minimum":0}}},
-      "output":{"type":"object"},"effects":["create","update"],"availability":["view"],
-      "verification":{"revision":"revision","changed":"changed"},
-      "execution":{"adapter":"storage","action":"commit","collection":"events"}
-    },
-    {
-      "id":"agenda","name":"Seven-day agenda",
-      "description":"Read event dates and titles starting from a specified date or today in UTC.",
-      "input":{"type":"object","properties":{"from":{"type":"string","format":"date"}}},
-      "output":{"type":"object"},"effects":["read"],"availability":["agent","view","widget","automation"],
-      "execution":{"adapter":"javascript","script":"connector/scripts/agenda.js","reads":["list"]}
+      ],
+      "migration": {
+        "from": 1,
+        "changes": [
+          {
+            "collection": "events",
+            "add": [
+              "time",
+              "timeZone"
+            ]
+          }
+        ]
+      },
+      "civilTimes": [
+        {
+          "collection": "events",
+          "date": "date",
+          "time": "time",
+          "timeZone": "timeZone"
+        }
+      ]
     }
   ],
-  "events":[{"id":"changed","name":"Calendar edited","trigger":"data"}],
-  "automations":[
-    {"id":"morning","name":"Morning agenda","operation":"agenda","trigger":"schedule","schedule":"08:00","input":{}},
-    {"id":"update","name":"Updated agenda","operation":"agenda","trigger":"data","input":{}}
+  "operations": [
+    {
+      "id": "list",
+      "name": "Read calendar",
+      "input": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "filter": {
+            "type": "object"
+          },
+          "sort": {
+            "type": "string"
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 16
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "maxItems": 500
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "maxItems": 128
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view",
+        "script",
+        "automation"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "collection": "events",
+        "slot": "calendar"
+      },
+      "aliases": [
+        "日历",
+        "查看会议",
+        "查日程"
+      ]
+    },
+    {
+      "id": "commit",
+      "name": "Save event",
+      "input": {
+        "type": "object",
+        "required": [
+          "records",
+          "revision"
+        ],
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "create",
+        "update"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      },
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "collection": "events",
+        "slot": "calendar"
+      }
+    },
+    {
+      "id": "agenda",
+      "name": "Seven-day agenda",
+      "description": "Read seven local calendar dates. A missing time indicates an all-day event.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view",
+        "widget",
+        "automation"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/agenda.js",
+        "reads": [
+          "list"
+        ]
+      },
+      "aliases": [
+        "日程",
+        "空闲日",
+        "七天安排"
+      ]
+    },
+    {
+      "id": "schedule",
+      "name": "Schedule or move a meeting",
+      "input": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "daysFromToday": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 366
+          },
+          "time": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "time",
+          "title"
+        ]
+      },
+      "output": {
+        "type": "object"
+      },
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/schedule.js",
+        "reads": [
+          "list"
+        ],
+        "proposes": "commit"
+      },
+      "availability": [
+        "agent"
+      ],
+      "effects": [
+        "read"
+      ],
+      "aliases": [
+        "安排会议",
+        "明天下午三点安排会议",
+        "改期"
+      ],
+      "examples": [
+        "Schedule a meeting tomorrow at 15:00",
+        "明天下午三点安排会议"
+      ],
+      "description": "Use daysFromToday=1 for tomorrow. Provide HH:mm time. Omit timeZone to use the current authorized region. For rescheduling include observed id and version."
+    }
+  ],
+  "events": [
+    {
+      "id": "changed",
+      "name": "Calendar edited",
+      "trigger": "data"
+    }
+  ],
+  "automations": [
+    {
+      "id": "morning",
+      "name": "Morning agenda",
+      "operation": "agenda",
+      "trigger": "schedule",
+      "schedule": "08:00",
+      "input": {}
+    },
+    {
+      "id": "update",
+      "name": "Updated agenda",
+      "operation": "agenda",
+      "trigger": "data",
+      "input": {}
+    }
   ]
 }

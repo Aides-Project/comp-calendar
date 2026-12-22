@@ -1,9 +1,47 @@
 {
-  "schemaVersion":1, "id":"calendar", "name":"Calendar", "version":"1.2.0", "minAidesVersion":"0.7.0",
-  "description":"An all-day calendar with drag-to-reschedule and a seven-day agenda.",
-  "license":"MIT", "icon":"calendar",
-  "connectors":[{"id":"calendar","name":"Calendar","entry":"connector/calendar.json"}],
-  "views":[{"id":"calendar","name":"Calendar","entry":"views/calendar.json","requires":["connector:calendar"]}],
-  "widgets":[{"id":"agenda","name":"Upcoming events","entry":"widgets/agenda.json","requires":["connector:calendar"]}],
-  "skills":[{"id":"agenda","name":"Summarize agenda","entry":"skills/agenda/SKILL.md","requires":["connector:calendar"]}]
+  "schemaVersion": 1,
+  "id": "calendar",
+  "name": "Calendar",
+  "version": "1.3.0",
+  "minAidesVersion": "0.8.0",
+  "description": "All-day and timed events with local dates, time zones and seven-day agendas.",
+  "license": "MIT",
+  "icon": "calendar",
+  "connectors": [
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "entry": "connector/calendar.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "entry": "views/calendar.json",
+      "requires": [
+        "connector:calendar"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "agenda",
+      "name": "Upcoming events",
+      "entry": "widgets/agenda.json",
+      "requires": [
+        "connector:calendar"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "agenda",
+      "name": "Summarize agenda",
+      "entry": "skills/agenda/SKILL.md",
+      "requires": [
+        "connector:calendar"
+      ]
+    }
+  ]
 }

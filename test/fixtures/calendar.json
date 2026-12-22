@@ -1,7 +1,48 @@
-{"rows":{"items":[
-  {"id":"past","title":"Last month","date":"2026-09-30","version":1},
-  {"id":"start","title":"Review","date":"2026-10-01","version":2},
-  {"id":"dst","title":"Morning walk","date":"2026-10-04","version":1},
-  {"id":"end","title":"Launch","date":"2026-10-07","version":1},
-  {"id":"future","title":"Next week","date":"2026-10-08","version":1}
-],"revision":4,"total":5}}
+{
+  "rows": {
+    "items": [
+      {
+        "id": "past",
+        "title": "Last month",
+        "date": "2026-09-30",
+        "version": 1,
+        "time": "",
+        "timeZone": ""
+      },
+      {
+        "id": "start",
+        "title": "Review",
+        "date": "2026-10-01",
+        "version": 2,
+        "time": "15:00",
+        "timeZone": "Australia/Melbourne"
+      },
+      {
+        "id": "dst",
+        "title": "Morning walk",
+        "date": "2026-10-04",
+        "version": 1,
+        "time": "",
+        "timeZone": ""
+      },
+      {
+        "id": "end",
+        "title": "Launch",
+        "date": "2026-10-07",
+        "version": 1,
+        "time": "",
+        "timeZone": ""
+      },
+      {
+        "id": "future",
+        "title": "Next week",
+        "date": "2026-10-08",
+        "version": 1,
+        "time": "",
+        "timeZone": ""
+      }
+    ],
+    "revision": 4,
+    "total": 5
+  }
+}
