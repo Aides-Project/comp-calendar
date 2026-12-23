@@ -27,6 +27,22 @@
       "requires": [
         "connector:calendar"
       ]
+    },
+    {
+      "id": "addevent",
+      "name": "Add to Apple Calendar",
+      "entry": "views/addevent.json",
+      "requires": [
+        "connector:applecalendar"
+      ]
+    },
+    {
+      "id": "systemcalendar",
+      "name": "Apple Calendar events",
+      "entry": "views/systemcalendar.json",
+      "requires": [
+        "connector:applecalendar"
+      ]
     }
   ],
   "widgets": [

@@ -1,0 +1,593 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.systemcalendar.name",
+  "state": {
+    "from": "",
+    "until": "",
+    "query": "",
+    "offset": 0,
+    "span": "this",
+    "internal": false,
+    "writable": false,
+    "recurring": false
+  },
+  "dataSources": [
+    {
+      "id": "events",
+      "operation": "list",
+      "input": {
+        "start": "$state.from",
+        "end": "$state.until",
+        "query": "$state.query",
+        "offset": "$state.offset",
+        "limit": 25
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "details",
+      "name": "@l10n:apple.details",
+      "operation": "get",
+      "input": {
+        "id": "$row.id",
+        "start": "$row.start"
+      }
+    },
+    {
+      "id": "change",
+      "name": "@l10n:apple.change",
+      "operation": "update",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "currentTitle": "$row.title",
+        "currentStart": "$row.start",
+        "currentEnd": "$row.end",
+        "currentAllDay": "$row.allDay",
+        "currentTimeZone": "$row.timeZone",
+        "span": "$state.span",
+        "title": "$state.title",
+        "location": "$state.location"
+      }
+    },
+    {
+      "id": "reschedule",
+      "name": "@l10n:apple.reschedule",
+      "operation": "update",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "currentTitle": "$row.title",
+        "currentStart": "$row.start",
+        "currentEnd": "$row.end",
+        "currentAllDay": "$row.allDay",
+        "currentTimeZone": "$row.timeZone",
+        "span": "$state.span",
+        "start": "$state.start",
+        "end": "$state.end",
+        "timeZone": "$state.timeZone",
+        "allDay": "$state.allDay"
+      }
+    },
+    {
+      "id": "replace",
+      "name": "@l10n:apple.replace",
+      "operation": "update",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "currentTitle": "$row.title",
+        "currentStart": "$row.start",
+        "currentEnd": "$row.end",
+        "currentAllDay": "$row.allDay",
+        "currentTimeZone": "$row.timeZone",
+        "span": "$state.span",
+        "notes": "$state.notes"
+      }
+    },
+    {
+      "id": "clear",
+      "name": "@l10n:apple.clear",
+      "operation": "update",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "currentTitle": "$row.title",
+        "currentStart": "$row.start",
+        "currentEnd": "$row.end",
+        "currentAllDay": "$row.allDay",
+        "currentTimeZone": "$row.timeZone",
+        "span": "$state.span",
+        "notes": ""
+      }
+    },
+    {
+      "id": "alert",
+      "name": "@l10n:apple.alert",
+      "operation": "update",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "currentTitle": "$row.title",
+        "currentStart": "$row.start",
+        "currentEnd": "$row.end",
+        "currentAllDay": "$row.allDay",
+        "currentTimeZone": "$row.timeZone",
+        "span": "$state.span",
+        "alarmMinutes": "$state.alarmMinutes"
+      }
+    },
+    {
+      "id": "remove",
+      "operation": "delete",
+      "name": "@l10n:apple.delete",
+      "input": {
+        "id": "$row.id",
+        "revision": "$row.revision",
+        "currentTitle": "$row.title",
+        "currentStart": "$row.start",
+        "currentEnd": "$row.end",
+        "currentAllDay": "$row.allDay",
+        "currentTimeZone": "$row.timeZone",
+        "span": "$state.span"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:apple.source"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:apple.search",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:apple.dates"
+        },
+        {
+          "type": "input",
+          "id": "from",
+          "title": "@l10n:apple.from"
+        },
+        {
+          "type": "input",
+          "id": "until",
+          "title": "@l10n:apple.until"
+        },
+        {
+          "type": "number",
+          "id": "offset",
+          "title": "@l10n:apple.offset",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "search",
+          "id": "query",
+          "title": "@l10n:apple.query"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "@l10n:apple.next",
+      "source": "events",
+      "fields": [
+        "next"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:apple.page"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:apple.readOnly"
+    },
+    {
+      "type": "result",
+      "title": "@l10n:apple.change",
+      "action": "change",
+      "fields": [
+        "status",
+        "readBack"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:apple.status"
+        },
+        "readBack": {
+          "label": "@l10n:apple.readBack"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:apple.reschedule",
+      "action": "reschedule",
+      "fields": [
+        "status",
+        "readBack"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:apple.status"
+        },
+        "readBack": {
+          "label": "@l10n:apple.readBack"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:apple.replace",
+      "action": "replace",
+      "fields": [
+        "status",
+        "readBack"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:apple.status"
+        },
+        "readBack": {
+          "label": "@l10n:apple.readBack"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:apple.clear",
+      "action": "clear",
+      "fields": [
+        "status",
+        "readBack"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:apple.status"
+        },
+        "readBack": {
+          "label": "@l10n:apple.readBack"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:apple.alert",
+      "action": "alert",
+      "fields": [
+        "status",
+        "readBack"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:apple.status"
+        },
+        "readBack": {
+          "label": "@l10n:apple.readBack"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:apple.delete",
+      "action": "remove",
+      "fields": [
+        "status",
+        "readBack"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:apple.status"
+        },
+        "readBack": {
+          "label": "@l10n:apple.readBack"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "title": "@l10n:apple.events",
+      "source": "events",
+      "fields": [
+        "title",
+        "start",
+        "end",
+        "allDay",
+        "timeZone",
+        "location",
+        "recurring",
+        "invitation",
+        "writable"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:calendar.event"
+        },
+        "start": {
+          "label": "@l10n:apple.start",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "end": {
+          "label": "@l10n:apple.end",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "allDay": {
+          "label": "@l10n:apple.allDay"
+        },
+        "timeZone": {
+          "label": "@l10n:calendar.timeZone"
+        },
+        "location": {
+          "label": "@l10n:apple.location",
+          "detail": true
+        },
+        "recurring": {
+          "label": "@l10n:apple.recurring",
+          "detail": true
+        },
+        "invitation": {
+          "label": "@l10n:apple.invitation",
+          "detail": true
+        },
+        "writable": {
+          "label": "@l10n:apple.writable",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "action": "details",
+          "title": "@l10n:apple.details"
+        },
+        {
+          "type": "result",
+          "title": "@l10n:apple.details",
+          "action": "details",
+          "fields": [
+            "title",
+            "start",
+            "end",
+            "timeZone",
+            "notes",
+            "alarms",
+            "otherAlarms"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:calendar.event"
+            },
+            "start": {
+              "label": "@l10n:apple.start"
+            },
+            "end": {
+              "label": "@l10n:apple.end"
+            },
+            "timeZone": {
+              "label": "@l10n:calendar.timeZone"
+            },
+            "notes": {
+              "label": "@l10n:apple.notes"
+            },
+            "alarms": {
+              "label": "@l10n:apple.alarms"
+            },
+            "otherAlarms": {
+              "label": "@l10n:apple.otherAlarms"
+            }
+          }
+        },
+        {
+          "type": "toggle",
+          "id": "writable",
+          "title": "@l10n:apple.writable",
+          "initialField": "writable",
+          "required": true,
+          "visibleWhen": "internal"
+        },
+        {
+          "type": "toggle",
+          "id": "recurring",
+          "title": "@l10n:apple.recurring",
+          "initialField": "recurring",
+          "required": true,
+          "visibleWhen": "internal"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:apple.impact"
+            },
+            {
+              "type": "segmented",
+              "id": "span",
+              "title": "@l10n:apple.scope",
+              "required": true,
+              "options": [
+                "this",
+                "future"
+              ],
+              "optionLabels": [
+                "@l10n:apple.this",
+                "@l10n:apple.future"
+              ],
+              "visibleWhen": "recurring"
+            },
+            {
+              "type": "toggle",
+              "id": "showEdit",
+              "title": "@l10n:apple.edit"
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "input",
+                  "id": "title",
+                  "title": "@l10n:calendar.event",
+                  "initialField": "title",
+                  "required": true
+                },
+                {
+                  "type": "input",
+                  "id": "location",
+                  "title": "@l10n:apple.location",
+                  "initialField": "location",
+                  "required": false
+                },
+                {
+                  "type": "button",
+                  "action": "change",
+                  "title": "@l10n:apple.change"
+                }
+              ],
+              "visibleWhen": "showEdit"
+            },
+            {
+              "type": "toggle",
+              "id": "showTime",
+              "title": "@l10n:apple.time"
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "toggle",
+                  "id": "allDay",
+                  "title": "@l10n:apple.allDay",
+                  "initialField": "allDay",
+                  "required": true
+                },
+                {
+                  "type": "input",
+                  "id": "timeZone",
+                  "title": "@l10n:calendar.timeZone",
+                  "initialField": "timeZone",
+                  "required": true
+                },
+                {
+                  "type": "text",
+                  "text": "@l10n:apple.timing"
+                },
+                {
+                  "type": "input",
+                  "id": "start",
+                  "title": "@l10n:apple.start",
+                  "initialField": "start",
+                  "required": true
+                },
+                {
+                  "type": "input",
+                  "id": "end",
+                  "title": "@l10n:apple.end",
+                  "initialField": "end",
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "action": "reschedule",
+                  "title": "@l10n:apple.reschedule"
+                }
+              ],
+              "visibleWhen": "showTime"
+            },
+            {
+              "type": "toggle",
+              "id": "showNotes",
+              "title": "@l10n:apple.changeNotes"
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "@l10n:apple.noteWarning"
+                },
+                {
+                  "type": "multiline",
+                  "id": "notes",
+                  "title": "@l10n:apple.newNotes",
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "action": "replace",
+                  "title": "@l10n:apple.replace"
+                },
+                {
+                  "type": "button",
+                  "action": "clear",
+                  "title": "@l10n:apple.clear"
+                }
+              ],
+              "visibleWhen": "showNotes"
+            },
+            {
+              "type": "toggle",
+              "id": "showAlerts",
+              "title": "@l10n:apple.changeAlert"
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "@l10n:apple.alertWarning"
+                },
+                {
+                  "type": "number",
+                  "id": "alarmMinutes",
+                  "title": "@l10n:apple.alarmMinutes",
+                  "required": true,
+                  "integer": true
+                },
+                {
+                  "type": "button",
+                  "action": "alert",
+                  "title": "@l10n:apple.alert"
+                }
+              ],
+              "visibleWhen": "showAlerts"
+            },
+            {
+              "type": "toggle",
+              "id": "showDelete",
+              "title": "@l10n:apple.remove"
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "@l10n:apple.deleteWarning"
+                },
+                {
+                  "type": "button",
+                  "action": "remove",
+                  "title": "@l10n:apple.delete"
+                }
+              ],
+              "visibleWhen": "showDelete"
+            }
+          ],
+          "visibleWhen": "writable"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:apple.receipt"
+    }
+  ],
+  "emptyState": "@l10n:apple.empty",
+  "errorState": "@l10n:apple.error"
+}

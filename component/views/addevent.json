@@ -1,0 +1,205 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.addevent.name",
+  "state": {
+    "allDay": false,
+    "timeZone": "UTC",
+    "location": "",
+    "notes": "",
+    "alarmMinutes": -1,
+    "frequency": "weekly",
+    "count": 2
+  },
+  "actions": [
+    {
+      "id": "add",
+      "name": "@l10n:apple.add",
+      "operation": "create",
+      "input": {
+        "title": "$state.title",
+        "start": "$state.start",
+        "end": "$state.end",
+        "allDay": "$state.allDay",
+        "timeZone": "$state.timeZone",
+        "location": "$state.location",
+        "notes": "$state.notes",
+        "alarmMinutes": "$state.alarmMinutes"
+      }
+    },
+    {
+      "id": "series",
+      "name": "@l10n:apple.series",
+      "operation": "create",
+      "input": {
+        "title": "$state.title",
+        "start": "$state.start",
+        "end": "$state.end",
+        "allDay": "$state.allDay",
+        "timeZone": "$state.timeZone",
+        "location": "$state.location",
+        "notes": "$state.notes",
+        "alarmMinutes": "$state.alarmMinutes",
+        "frequency": "$state.frequency",
+        "count": "$state.count"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:apple.source"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:apple.writeOnly"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:apple.event",
+      "children": [
+        {
+          "type": "input",
+          "id": "title",
+          "title": "@l10n:calendar.event",
+          "required": true
+        },
+        {
+          "type": "toggle",
+          "id": "allDay",
+          "title": "@l10n:apple.allDay"
+        },
+        {
+          "type": "input",
+          "id": "timeZone",
+          "title": "@l10n:calendar.timeZone",
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:apple.timing"
+        },
+        {
+          "type": "input",
+          "id": "start",
+          "title": "@l10n:apple.start",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "end",
+          "title": "@l10n:apple.end",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "location",
+          "title": "@l10n:apple.location",
+          "required": false
+        },
+        {
+          "type": "multiline",
+          "id": "notes",
+          "title": "@l10n:apple.notes"
+        },
+        {
+          "type": "number",
+          "id": "alarmMinutes",
+          "title": "@l10n:apple.alarmMinutes",
+          "required": true,
+          "integer": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:apple.impact"
+    },
+    {
+      "type": "button",
+      "action": "add",
+      "title": "@l10n:apple.add"
+    },
+    {
+      "type": "result",
+      "title": "@l10n:apple.add",
+      "action": "add",
+      "fields": [
+        "status",
+        "readBack"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:apple.status"
+        },
+        "readBack": {
+          "label": "@l10n:apple.readBack"
+        }
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "showSeries",
+      "title": "@l10n:apple.repeat"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:apple.repeatOptions",
+      "children": [
+        {
+          "type": "segmented",
+          "id": "frequency",
+          "title": "@l10n:apple.frequency",
+          "required": true,
+          "options": [
+            "daily",
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "optionLabels": [
+            "@l10n:apple.daily",
+            "@l10n:apple.weekly",
+            "@l10n:apple.monthly",
+            "@l10n:apple.yearly"
+          ]
+        },
+        {
+          "type": "number",
+          "id": "count",
+          "title": "@l10n:apple.count",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "action": "series",
+          "title": "@l10n:apple.series"
+        },
+        {
+          "type": "result",
+          "title": "@l10n:apple.series",
+          "action": "series",
+          "fields": [
+            "status",
+            "readBack"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:apple.status"
+            },
+            "readBack": {
+              "label": "@l10n:apple.readBack"
+            }
+          }
+        }
+      ],
+      "visibleWhen": "showSeries"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:apple.receipt"
+    }
+  ],
+  "emptyState": "@l10n:apple.newEmpty",
+  "errorState": "@l10n:apple.error"
+}
