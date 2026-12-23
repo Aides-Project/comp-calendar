@@ -1,0 +1,733 @@
+[
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "start": "",
+      "end": ""
+    },
+    "output": {
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "Oak",
+      "offset": 0,
+      "limit": 25
+    },
+    "output": {
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "title": "Review",
+          "start": "2027-03-14T16:00:00Z",
+          "end": "2027-03-14T17:00:00Z",
+          "timeZone": "America/Los_Angeles",
+          "location": "Oak",
+          "allDay": false,
+          "recurring": true,
+          "invitation": false,
+          "writable": true
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "start": "2027-03-14T16:00:00Z",
+      "end": "2027-03-14T17:00:00Z",
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "title": "Review",
+          "start": "2027-03-14T16:00:00Z",
+          "end": "2027-03-14T17:00:00Z",
+          "timeZone": "America/Los_Angeles",
+          "location": "Oak",
+          "allDay": false,
+          "recurring": true,
+          "invitation": false,
+          "writable": true
+        }
+      ],
+      "next": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "Oak",
+      "offset": 0,
+      "limit": 51
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "Oak",
+      "offset": -1,
+      "limit": 25
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "offset": 0,
+      "limit": 25
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "Oak",
+      "offset": 0,
+      "limit": 25,
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "Oak",
+      "offset": 0,
+      "limit": 25
+    },
+    "output": {
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "title": "Review",
+          "start": "2027-03-14T16:00:00Z",
+          "end": "2027-03-14T17:00:00Z",
+          "timeZone": "America/Los_Angeles",
+          "location": "Oak",
+          "allDay": false,
+          "recurring": true,
+          "invitation": false,
+          "writable": true,
+          "notes": "extra"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "get",
+    "caller": "agent",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "start": "2027-03-14T16:00:00Z"
+    },
+    "output": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Review",
+      "start": "2027-03-14T16:00:00Z",
+      "end": "2027-03-14T17:00:00Z",
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "allDay": false,
+      "recurring": true,
+      "invitation": false,
+      "writable": true,
+      "notes": "Synthetic",
+      "alarms": [
+        15,
+        0
+      ],
+      "otherAlarms": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "get",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "get",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "start": "2027-03-14T16:00:00Z"
+    },
+    "output": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Review",
+      "start": "2027-03-14T16:00:00Z",
+      "end": "2027-03-14T17:00:00Z",
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "allDay": false,
+      "recurring": true,
+      "invitation": false,
+      "writable": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T09:00:00-07:00",
+      "end": "2027-03-14T10:00:00-07:00",
+      "allDay": false,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15
+    },
+    "output": {
+      "status": "submitted",
+      "readBack": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T00:00:00-08:00",
+      "end": "2027-03-15T00:00:00-07:00",
+      "allDay": true,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15,
+      "frequency": "weekly",
+      "count": 4
+    },
+    "output": {
+      "status": "verified",
+      "readBack": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T09:00:00-07:00",
+      "end": "2027-03-14T10:00:00-07:00",
+      "allDay": false,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15,
+      "attendees": [
+        "unbound"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T09:00:00-07:00",
+      "end": "2027-03-14T10:00:00-07:00",
+      "allDay": false,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": -2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T00:00:00-08:00",
+      "end": "2027-03-15T00:00:00-07:00",
+      "allDay": true,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15,
+      "frequency": "weekly",
+      "count": 366
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T00:00:00-08:00",
+      "end": "2027-03-15T00:00:00-07:00",
+      "allDay": true,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15,
+      "frequency": "hourly",
+      "count": 4
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Review",
+      "start": "09:00",
+      "end": "2027-03-14T10:00:00-07:00",
+      "allDay": false,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T09:00:00-07:00",
+      "end": "2027-03-14T10:00:00-07:00",
+      "allDay": false,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15
+    },
+    "output": {
+      "status": "submitted",
+      "readBack": false,
+      "synced": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this",
+      "location": "",
+      "alarmMinutes": -1
+    },
+    "output": {
+      "status": "verified",
+      "readBack": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "update",
+    "caller": "agent",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "future",
+      "notes": "Review tomorrow"
+    },
+    "output": {
+      "status": "verified",
+      "readBack": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this",
+      "title": "Edit"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this",
+      "frequency": "weekly",
+      "count": 5
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this"
+    },
+    "output": {
+      "status": "verified",
+      "readBack": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "delete",
+    "caller": "agent",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "future"
+    },
+    "output": {
+      "status": "verified",
+      "readBack": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "delete",
+    "caller": "view",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "all"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "widget",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "Oak",
+      "offset": 0,
+      "limit": 25
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "get",
+    "caller": "widget",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "start": "2027-03-14T16:00:00Z"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "widget",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T09:00:00-07:00",
+      "end": "2027-03-14T10:00:00-07:00",
+      "allDay": false,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "update",
+    "caller": "widget",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this",
+      "title": "Edit"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "delete",
+    "caller": "widget",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "script",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "Oak",
+      "offset": 0,
+      "limit": 25
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "get",
+    "caller": "script",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "start": "2027-03-14T16:00:00Z"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "script",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T09:00:00-07:00",
+      "end": "2027-03-14T10:00:00-07:00",
+      "allDay": false,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "update",
+    "caller": "script",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this",
+      "title": "Edit"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "delete",
+    "caller": "script",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "list",
+    "caller": "automation",
+    "input": {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "query": "Oak",
+      "offset": 0,
+      "limit": 25
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "get",
+    "caller": "automation",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "start": "2027-03-14T16:00:00Z"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "create",
+    "caller": "automation",
+    "input": {
+      "title": "Review",
+      "start": "2027-03-14T09:00:00-07:00",
+      "end": "2027-03-14T10:00:00-07:00",
+      "allDay": false,
+      "timeZone": "America/Los_Angeles",
+      "location": "Oak",
+      "notes": "Synthetic",
+      "alarmMinutes": 15
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "update",
+    "caller": "automation",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this",
+      "title": "Edit"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applecalendar",
+    "operation": "delete",
+    "caller": "automation",
+    "input": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "currentTitle": "Review",
+      "currentStart": "2027-03-14T16:00:00Z",
+      "currentEnd": "2027-03-14T17:00:00Z",
+      "currentTimeZone": "America/Los_Angeles",
+      "currentAllDay": false,
+      "span": "this"
+    },
+    "expect": "deny"
+  }
+]

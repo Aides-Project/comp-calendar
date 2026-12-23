@@ -1,0 +1,45 @@
+{
+  "events": {
+    "items": [
+      {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "title": "Review",
+        "start": "2027-03-14T16:00:00Z",
+        "end": "2027-03-14T17:00:00Z",
+        "timeZone": "America/Los_Angeles",
+        "location": "Oak",
+        "allDay": false,
+        "recurring": true,
+        "invitation": false,
+        "writable": true
+      },
+      {
+        "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "title": "Guest presentation",
+        "start": "2027-03-14T16:00:00Z",
+        "end": "2027-03-14T17:00:00Z",
+        "timeZone": "America/Los_Angeles",
+        "location": "Oak",
+        "allDay": false,
+        "recurring": false,
+        "invitation": true,
+        "writable": false
+      },
+      {
+        "id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "title": "春假",
+        "start": "2027-03-14T08:00:00Z",
+        "end": "2027-03-15T07:00:00Z",
+        "timeZone": "America/Los_Angeles",
+        "location": "",
+        "allDay": true,
+        "recurring": false,
+        "invitation": false,
+        "writable": true
+      }
+    ]
+  }
+}

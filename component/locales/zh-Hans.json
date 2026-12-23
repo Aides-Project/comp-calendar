@@ -1,10 +1,10 @@
 {
   "component.name": "日历",
-  "component.description": "支持全天及定时日程、当地日期、时区与七天日程。",
-  "connector.calendar.name": "日历",
+  "component.description": "在 Aides 本地安排日程、查看七天安排，或单独授权指定 Mac 上的 Apple 日历。",
+  "connector.calendar.name": "Aides 本地日历",
   "skill.agenda.name": "汇总日程",
-  "view.calendar.name": "日历",
-  "calendar.title": "日历",
+  "view.calendar.name": "Aides 本地日历",
+  "calendar.title": "Aides 本地日历",
   "calendar.create": "创建日程",
   "calendar.move": "更改日期",
   "calendar.accessibility": "选择日期来新建日程。拖动或选择已有日程来改期。",
@@ -35,5 +35,6 @@
   "calendar.new": "定时会议",
   "calendar.event": "日程标题",
   "calendar.save": "保存时间",
-  "calendar.events": "日程 · 按日期前 500 项"
+  "calendar.events": "日程 · 按日期前 500 项",
+  "connector.applecalendar.name": "Apple 日历"
 }

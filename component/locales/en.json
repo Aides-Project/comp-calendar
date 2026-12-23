@@ -1,10 +1,10 @@
 {
   "component.name": "Calendar",
-  "component.description": "All-day and timed events with local dates, time zones and seven-day agendas.",
-  "connector.calendar.name": "Calendar",
+  "component.description": "Plan local events and seven-day agendas or use a separately authorized Apple calendar on a selected Mac.",
+  "connector.calendar.name": "Aides Calendar",
   "skill.agenda.name": "Summarize agenda",
-  "view.calendar.name": "Calendar",
-  "calendar.title": "Calendar",
+  "view.calendar.name": "Aides Calendar",
+  "calendar.title": "Aides Calendar",
   "calendar.create": "Create event",
   "calendar.move": "Move event",
   "calendar.accessibility": "Select a day to add an event. Drag an event or choose it to change its date.",
@@ -35,5 +35,6 @@
   "calendar.new": "Timed meeting",
   "calendar.event": "Event title",
   "calendar.save": "Save time",
-  "calendar.events": "Events · first 500 by date"
+  "calendar.events": "Events · first 500 by date",
+  "connector.applecalendar.name": "Apple Calendar"
 }

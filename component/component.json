@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "calendar",
   "name": "Calendar",
-  "version": "1.3.0",
-  "minAidesVersion": "0.8.0",
-  "description": "All-day and timed events with local dates, time zones and seven-day agendas.",
+  "version": "1.4.0",
+  "minAidesVersion": "0.8.1",
+  "description": "Plan local events and seven-day agendas or use a separately authorized Apple calendar on a selected Mac.",
   "license": "MIT",
   "icon": "calendar",
   "connectors": [
@@ -12,6 +12,11 @@
       "id": "calendar",
       "name": "Calendar",
       "entry": "connector/calendar.json"
+    },
+    {
+      "id": "applecalendar",
+      "name": "Apple Calendar",
+      "entry": "connector/applecalendar.json"
     }
   ],
   "views": [
