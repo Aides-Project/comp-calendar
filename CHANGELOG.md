@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 · Unreleased
+
+- Add an optional Apple Calendar connector for one selected Mac and source. Keep Aides datasets, the agenda widget, skills and scheduled summaries independent.
+- Provide a write-only event page and a separate page for date searches, details, reviewed edits, alerts and deletion. Changes use the observed occurrence and revision.
+- Support bounded recurring series, all-day events and explicit time-zone offsets. Distinguish accepted submissions from verified local writes.
+- Require Aides 0.8.1, Apple host capability 1 and native presentation 4. Review grants when upgrading. Existing datasets need no new migration.
+
 ## 1.3.0 · Unreleased
 
 - Local schedules and migration. Requires Aides 0.8.0 and native presentation 4. Review grants before re-enabling upgraded bindings.
