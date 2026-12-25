@@ -140,7 +140,7 @@ Repeat the write-only and full-access tests separately with a disposable calenda
 
 The date helper is bundled at development time. Regenerate it with `node scripts/sync-date.mjs` after reviewing SDK changes. Set `AIDES_COMPONENT_CLI` to the tools checkout CLI entry point when it is outside the sibling components directory.
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/docs/development.md#reproduce-an-isolated-installation)
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/7f572f9af62db0b28d5b83626b24f58c70e2714a/docs/development.md#reproduce-an-isolated-installation)
 for ZIP checks. Only files under `component/` enter the package.
 
 ### Component languages
