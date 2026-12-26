@@ -589,5 +589,20 @@
     }
   ],
   "emptyState": "@l10n:apple.empty",
-  "errorState": "@l10n:apple.error"
+  "errorState": "@l10n:apple.error",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "applecalendar",
+      "operation": "list",
+      "layout": "list",
+      "fields": [
+        "items.title",
+        "items.start",
+        "items.end",
+        "items.allDay",
+        "items.timeZone"
+      ]
+    }
+  ]
 }

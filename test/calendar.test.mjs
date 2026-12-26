@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { spawnSync } from 'node:child_process'
+import cases from './fixtures/contracts-chat.json' with {type:'json'}
 import sample from './fixtures/calendar.json' with {type:'json'}
 import connector from '../component/connector/calendar.json' with {type:'json'}
 import page from '../component/views/calendar.json' with {type:'json'}
@@ -36,11 +37,15 @@ function run(name,input,rows) {
 test('Local agenda spans DST and ignores 20,000 historical events in one bounded read',()=>{
   const rows=[...Array(20000).fill(sample.rows.items[0]),...sample.rows.items]
   const result=run('agenda',{},rows)
+  assert.deepEqual(result,cases[0].output)
+  assert.deepEqual(run('agenda',cases[1].input,rows),cases[1].output)
   assert.equal(result.through,'2026-10-07')
   assert.equal(result.count,3)
   assert.deepEqual(result.items.map(item=>item.date),['2026-10-01','2026-10-04','2026-10-07'])
   assert.equal(result.items[0].time,'15:00')
   assert.equal(result.items[1].time,'')
+  assert.deepEqual(result.items.map(item=>item.allDay),[false,true,true])
+  assert.ok(result.items.every(item=>!('id' in item || 'version' in item)))
   const full=run('agenda',{},Array(510).fill(sample.rows.items[1]))
   assert.equal(full.count,510)
   assert.equal(full.items.length,500)

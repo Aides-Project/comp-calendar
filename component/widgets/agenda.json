@@ -18,7 +18,8 @@
         "title",
         "date",
         "time",
-        "timeZone"
+        "timeZone",
+        "allDay"
       ],
       "columns": {
         "date": {
@@ -36,10 +37,28 @@
         "timeZone": {
           "label": "@l10n:calendar.timeZone",
           "format": "text"
+        },
+        "allDay": {
+          "label": "@l10n:agenda.allDay"
         }
       }
     }
   ],
   "emptyState": "@l10n:agenda.empty",
-  "presentationVersion": 4
+  "presentationVersion": 4,
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "calendar",
+      "operation": "agenda",
+      "layout": "list",
+      "fields": [
+        "items.title",
+        "items.date",
+        "items.time",
+        "items.timeZone",
+        "items.allDay"
+      ]
+    }
+  ]
 }

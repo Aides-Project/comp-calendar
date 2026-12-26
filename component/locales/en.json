@@ -11,10 +11,10 @@
   "calendar.empty": "Choose a day to create an event.",
   "calendar.error": "Reload the calendar to see the latest dates.",
   "widget.agenda.name": "Upcoming events",
-  "agenda.title": "Next seven dates",
+  "agenda.title": "Seven-day agenda",
   "agenda.date": "Date",
   "agenda.eventTitle": "Title",
-  "agenda.empty": "No upcoming events",
+  "agenda.empty": "No events in these seven days.",
   "ui.filter": "Filter",
   "ui.no_results": "No results",
   "ui.no_visible_entries": "No visible entries",
@@ -99,5 +99,6 @@
   "apple.next": "Next offset, if available",
   "apple.page": "To continue, enter the next offset and search again. Reset it to zero for a new search. Times below are in UTC. Check the event’s time zone for local dates.",
   "apple.readOnly": "Invitations, events with guests and read-only calendars cannot be edited. Changes also require the corresponding permission on this connection.",
-  "apple.empty": "Enter a date range to search, or adjust the dates and filter if nothing matches."
+  "apple.empty": "No events to show. Check the date range and search terms.",
+  "agenda.allDay": "All day"
 }

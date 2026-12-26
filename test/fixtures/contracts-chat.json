@@ -1,0 +1,77 @@
+[
+  {
+    "connector": "calendar", "operation": "agenda", "caller": "agent",
+    "input": {"from":"2026-10-01"},
+    "output": {
+      "from":"2026-10-01", "through":"2026-10-07", "timeZone":"Australia/Melbourne",
+      "count":3, "partial":false, "revision":4,
+      "items":[
+        {"title":"Review", "date":"2026-10-01", "time":"15:00", "timeZone":"Australia/Melbourne", "allDay":false},
+        {"title":"Morning walk", "date":"2026-10-04", "time":"", "timeZone":"", "allDay":true},
+        {"title":"Launch", "date":"2026-10-07", "time":"", "timeZone":"", "allDay":true}
+      ]
+    },
+    "expect":"accept"
+  },
+  {
+    "connector":"calendar", "operation":"agenda", "caller":"agent",
+    "input":{"from":"2026-12-28"},
+    "output":{
+      "from":"2026-12-28", "through":"2027-01-03", "timeZone":"Australia/Melbourne",
+      "count":0, "partial":false, "revision":4, "items":[]
+    },
+    "expect":"accept"
+  },
+  {
+    "connector":"applecalendar", "operation":"list", "caller":"agent",
+    "input":{"start":"2027-03-08", "end":"2027-03-15"},
+    "output":{"items":[
+      {
+        "id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "title":"Review", "start":"2027-03-14T07:30:00Z", "end":"2027-03-14T08:30:00Z",
+        "timeZone":"America/Los_Angeles", "allDay":false, "location":"Oak",
+        "recurring":false, "invitation":false, "writable":true
+      },
+      {
+        "id":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "revision":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "title":"春假", "start":"2027-03-14T08:00:00Z", "end":"2027-03-15T07:00:00Z",
+        "timeZone":"America/Los_Angeles", "allDay":true, "location":"",
+        "recurring":false, "invitation":false, "writable":false
+      }
+    ],"next":2},
+    "expect":"accept"
+  },
+  {
+    "connector":"applecalendar", "operation":"list", "caller":"agent",
+    "input":{"start":"2027-03-08","end":"2027-03-15"}, "output":{"items":[]},
+    "expect":"accept"
+  },
+  {
+    "connector":"calendar", "operation":"agenda", "caller":"agent",
+    "input":{},
+    "output":{
+      "from":"2026-10-01", "through":"2026-10-07", "timeZone":"Australia/Melbourne",
+      "count":1, "partial":false, "revision":4,
+      "items":[{"title":"Launch", "date":"2026-10-07", "time":"", "timeZone":"", "allDay":true, "notes":"Extra"}]
+    },
+    "expect":"deny"
+  },
+  {
+    "connector":"calendar", "operation":"agenda", "caller":"agent",
+    "input":{"from":"2027-02-29"}, "expect":"deny"
+  },
+  {
+    "connector":"applecalendar", "operation":"list", "caller":"widget",
+    "input":{"start":"2027-03-08","end":"2027-03-15"}, "expect":"deny"
+  },
+  {
+    "connector":"applecalendar", "operation":"list", "caller":"agent",
+    "input":{"start":"2027-03-08","end":"2027-03-15","resource":"another calendar"}, "expect":"deny"
+  },
+  {
+    "connector":"applecalendar", "operation":"list", "caller":"agent",
+    "input":{"start":"2027-03-08","end":"2027-03-15"}, "output":{"items":[],"notes":"Extra"}, "expect":"deny"
+  }
+]

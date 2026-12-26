@@ -210,7 +210,80 @@
         }
       },
       "output": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "through",
+          "timeZone",
+          "count",
+          "items",
+          "partial",
+          "revision"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "through": {
+            "type": "string",
+            "format": "date"
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "title",
+                "time",
+                "timeZone",
+                "allDay"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "time": {
+                  "type": "string",
+                  "maxLength": 5
+                },
+                "timeZone": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "allDay": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
       },
       "effects": [
         "read"

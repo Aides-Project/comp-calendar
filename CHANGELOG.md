@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
+
+### Added
+
+- See seven days of workspace events in Chat, including the date, time zone and all-day status of each event.
+- Review a separate, time-limited Apple Calendar result on the requesting device. The card shows start and end times without locations or notes. Write-only access cannot read events.
+
+### Upgrade
+
+- This development candidate requires Aides 0.8.3 and chat summary capability 1. No new permissions or dataset migration are needed for the cards.
+
+## 1.4.0
 
 The following changes are in development for 1.4.0.
 

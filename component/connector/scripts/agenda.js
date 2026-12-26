@@ -16,7 +16,9 @@ function main(input,sdk) {
     where:[{field:'date',op:'gte',value:from},{field:'date',op:'lte',value:through}],
     sort:'date',fields:['date','time','timeZone','title'],limit:500
   })
-  const items = page.items.map(({date,time,timeZone,title})=>({date,time,timeZone,title}))
+  const items = page.items.map(({date,time,timeZone,title})=>({
+    date,time,timeZone,title,allDay:time === '' && timeZone === ''
+  }))
   return {from,through,timeZone:sdk.context.timeZone,count:page.total,items,
     partial:page.partial || page.total > items.length,revision:page.revision}
 }

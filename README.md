@@ -86,9 +86,35 @@ the selected time zone and reject stale versions from a second client.
 For older development builds, 1.1.0 required Aides 0.6.0 with native
 presentation 2 and 1.2.0 required Aides 0.7.0 with native presentation 3.
 
+### Chat summaries in the 1.5.0 development build
+
+This candidate requires Aides 0.8.3, native presentation 4, chat summary
+capability 1 and Apple host capability 1. It adds no grants. Older clients
+should keep the last compatible signed package.
+
+Ask for seven days starting on a specific date in **Aides Calendar**. After
+an authorized read, Chat reuses the agenda widget's list. Each event shows
+its civil date, title, time, time zone and all-day flag. Empty time and zone
+mean an all-day event. The first and last dates both count. **Open in
+component** requires an independently enabled widget and Calendar view on
+the same binding.
+
+Ask separately for **Apple Calendar** events in a range with an exclusive
+end. The system calendar card shows approved titles, UTC start and end,
+the original time zone and all-day status on the requesting device while
+access lasts. A day at a clock change can span 23 or 25 hours. Write-only
+access cannot supply a result. Notes, location, identifiers and editing
+controls stay out of these cards.
+
+Expanding either list never repeats the query. Check partial results in
+the original view. A revoked, changed or expired source may make a card
+unavailable. Reconnect explicitly before asking again.
+
+在聊天中指定 Aides 本地日历和起始日期，查看包含首尾两天的七天日程。全天日程保留原日期，定时会议显示原时区。Apple 日历需单独授权读取，在发起设备上限时显示，结束时间不计入范围。只写权限无法查看日程。来源过期或撤权后需重新核对授权，展开卡片不会重新查询。
+
 ### Apple Calendar preview for 1.4.0
 
-This unreleased build requires Aides 0.8.1, native presentation 4 and Apple
+The earlier 1.4.0 development build requires Aides 0.8.1, native presentation 4 and Apple
 host capability 1 on the host and clients. Choose **Aides Calendar** for
 the local dataset or **Apple Calendar** for a calendar on a selected Mac.
 Each has its own connector and pages. Enabling one never copies events
@@ -112,7 +138,11 @@ A receipt of `submitted` means Calendar accepted a write without a read-back. A 
 
 ### Build and verify
 
-Use Node.js 24.12+ and the [contributor checklist](AGENTS.md).
+Use Node.js 24.12+ and the [contributor checklist](AGENTS.md). The existing
+workflow pin predates chat summaries. To test this candidate, put a
+reviewed chat-capable tools checkout in `.aides-tools` and skip the first
+two commands. Keep release checks on hold until the matching reviewed
+tools revision is available and pinned across all workflows.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
@@ -122,10 +152,11 @@ node .aides-tools/cli/index.mts inspect
 node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts test
 node .aides-tools/cli/index.mts test component test/fixtures/contracts-apple.json
+node .aides-tools/cli/index.mts test component test/fixtures/contracts-chat.json
 node .aides-tools/cli/index.mts locales component
 AIDES_COMPONENT_CLI=.aides-tools/cli/index.mts node --test test/*.test.mjs
 node .aides-tools/cli/index.mts package
-node .aides-tools/cli/index.mts verify dist/calendar-1.4.0.zip dist/calendar-1.4.0.zip.sha256
+node .aides-tools/cli/index.mts verify dist/calendar-1.5.0.zip dist/calendar-1.5.0.zip.sha256
 ~~~
 
 Set `AIDES_RUNNER` to a trusted AidesComponentRunner executable to also run the read-only calculations through QuickJS. For an offline native preview, set `AIDES_DESKTOP` to an isolated debug AidesDesktop and run `node .aides-tools/cli/index.mts preview component views/calendar.json normal test/fixtures/calendar.json`. Select October 1, 2026 in the date picker and inspect the next seven days. Repeat with empty, denied and error states.
@@ -133,8 +164,17 @@ Set `AIDES_RUNNER` to a trusted AidesComponentRunner executable to also run the 
 To check the system pages offline, use the same isolated preview host with `views/addevent.json` and `views/systemcalendar.json`. The file `test/fixtures/systemcalendar.json` provides a recurring event, an invitation and an all-day event. Repeat in English and Simplified Chinese. The fixture never grants a system permission. After setting `AIDES_DEBUG_SERVER` to a trusted debug executable, use the following command for local dataset retention. Append a verified previous archive to rehearse an upgrade.
 
 ~~~sh
-node .aides-tools/cli/isolated.mts dist/calendar-1.4.0.zip test/fixtures/isolated.json
+node .aides-tools/cli/isolated.mts dist/calendar-1.5.0.zip test/fixtures/isolated.json
+node .aides-tools/cli/isolated.mts dist/calendar-1.5.0.zip test/fixtures/isolated-agenda.json
 ~~~
+
+For a chat regression, use the synthetic events from `test/fixtures/calendar.json`
+in an isolated Area. Bind the widget and view to that dataset. Ask for
+October 1–7 and check the three entries against `contracts-chat.json`.
+Test an empty week, then revoke access. Reopen the conversation and
+verify that event details and navigation are unavailable. Repeat for the
+system calendar with a disposable source, checking a midnight crossing,
+the daylight-saving boundary, expiration and denial.
 
 Repeat the write-only and full-access tests separately with a disposable calendar and an approved test identity before releasing. Check the executing Mac’s actual Calendar app, denial, revoked access, stale occurrences and interruptions. Use only the signed official catalog in production.
 

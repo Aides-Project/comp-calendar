@@ -26,7 +26,7 @@ const select = row=>{
 const [event,invitation,allDay]=fixture.events.items
 
 test('Apple grants and local bindings are independent, with no implicit mirror or alerts',()=>{
-  assert.equal(manifest.minAidesVersion,'0.8.1')
+  assert.equal(manifest.minAidesVersion,'0.8.3')
   for (const entry of [...manifest.skills,...manifest.widgets,...manifest.views]) {
     const local = ['agenda','calendar'].includes(entry.id)
     assert.deepEqual(entry.requires,['connector:'+(local?'calendar':'applecalendar')])
