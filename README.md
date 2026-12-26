@@ -138,11 +138,7 @@ A receipt of `submitted` means Calendar accepted a write without a read-back. A 
 
 ### Build and verify
 
-Use Node.js 24.12+ and the [contributor checklist](AGENTS.md). The existing
-workflow pin predates chat summaries. To test this candidate, put a
-reviewed chat-capable tools checkout in `.aides-tools` and skip the first
-two commands. Keep release checks on hold until the matching reviewed
-tools revision is available and pinned across all workflows.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Read the [contributor checklist](AGENTS.md). Run these commands from the repository root.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
@@ -180,7 +176,7 @@ Repeat the write-only and full-access tests separately with a disposable calenda
 
 The date helper is bundled at development time. Regenerate it with `node scripts/sync-date.mjs` after reviewing SDK changes. Set `AIDES_COMPONENT_CLI` to the tools checkout CLI entry point when it is outside the sibling components directory.
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation)
 for ZIP checks. Only files under `component/` enter the package.
 
 ### Component languages
